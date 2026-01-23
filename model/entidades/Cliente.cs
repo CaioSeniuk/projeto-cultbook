@@ -1,69 +1,77 @@
-using System.Collections.Generic;
+namespace model;
 
 public class Cliente
 {
-    public string nome {get; set;}
-    public string login {get; set;}
-    public string senha {get; set;}
-    public string email {get; set;}
-    public string telefone {get; set;}
-    private List<Endereco> enderecos;
-    private List<Pedido> pedidos;
+    public string Nome { get; set; }
+    public string Login { get; set; }
+    public string Senha { get; set; }
+    public string Email { get; set; }
+    public string Fone { get; set; }
 
-    public Cliente(string nome, string login, string senha, string email, string telefone)
+    public Endereco[] Enderecos { get; set; }
+    public Pedido[] Pedidos { get; set; }
+
+    private int _qtdEnderecos;
+    private int _qtdPedidos;
+
+    public Cliente(string nome, string login, string senha, string email, string fone, Endereco endereco)
     {
-        this.nome = nome;
-        this.login = login;
-        this.senha = senha;
-        this.email = email;
-        this.telefone = telefone;
-        this.enderecos = new List<Endereco>();
-        this.pedidos = new List<Pedido>();
+        Nome = nome;
+        Login = login;
+        Senha = senha;
+        Email = email;
+        Fone = fone;
+
+        Enderecos = new Endereco[10];
+        Pedidos = new Pedido[10];
+
+        _qtdEnderecos = 0;
+        _qtdPedidos = 0;
+
+        InserirEndereco(endereco);
     }
 
-    public void InserirEndereco(Endereco endereco)
+    public bool InserirPedido(Pedido pedido)
     {
-        if (endereco != null)
+        if (_qtdPedidos >= Pedidos.Length)
+            return false;
+
+        Pedidos[_qtdPedidos] = pedido;
+        _qtdPedidos++;
+        return true;
+    }
+
+    public bool InserirEndereco(Endereco endereco)
+    {
+        if (_qtdEnderecos >= Enderecos.Length)
+            return false;
+
+        Enderecos[_qtdEnderecos] = endereco;
+        _qtdEnderecos++;
+        return true;
+    }
+
+    public void Mostrar()
+    {
+        Console.WriteLine("=== Cliente ===");
+        Console.WriteLine($"Nome: {Nome}");
+        Console.WriteLine($"Login: {Login}");
+        Console.WriteLine($"Senha: {Senha}");
+        Console.WriteLine($"Email: {Email}");
+        Console.WriteLine($"Fone: {Fone}");
+
+        Console.WriteLine("Enderecos:");
+        for (int i = 0; i < _qtdEnderecos; i++)
         {
-            enderecos.Add(endereco);
-            Console.WriteLine("Endereço adicionado com sucesso!");
+            Console.WriteLine($"--- Endereco {i + 1} ---");
+            Enderecos[i].Mostrar();
         }
-        else
+
+        Console.WriteLine("Pedidos:");
+        for (int i = 0; i < _qtdPedidos; i++)
         {
-            Console.WriteLine("Erro: Endereço inválido!");
+            Console.WriteLine($"--- Pedido {i + 1} ---");
+            Pedidos[i].Mostrar();
         }
-    }
-
-    public void InserirPedido(Pedido pedido)
-    {
-        if (pedido != null)
-        {
-            pedidos.Add(pedido);
-            Console.WriteLine("Pedido adicionado com sucesso!");
-        }
-        else
-        {
-            Console.WriteLine("Erro: Pedido inválido!");
-        }
-    }
-
-    public List<Endereco> ObterEnderecos()
-    {
-        return enderecos;
-    }
-
-    public List<Pedido> ObterPedidos()
-    {
-        return pedidos;
-    }
-
-    public void MostrarDados()
-    {
-        Console.WriteLine($"Nome: {nome}");
-        Console.WriteLine($"Login: {login}");
-        Console.WriteLine($"Email: {email}");
-        Console.WriteLine($"Telefone: {telefone}");
-        Console.WriteLine($"Endereços: {enderecos.Count}");
-        Console.WriteLine($"Pedidos: {pedidos.Count}");
     }
 }

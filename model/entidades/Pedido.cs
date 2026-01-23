@@ -1,48 +1,73 @@
-using System.Collections.Generic;
+namespace model;
 
 public class Pedido
 {
-    private long Numero {get => field; set;}
-    private DateTime DataEmissao {get => field; set;}
-    private string FormaPagamento {get => field; set;}
-    private double ValorTotal {get => field; set;} 
-    private string Situacao {get => field; set;}
-    private List<ItemDePedido> Itens {get => field; set;}
-    private Cliente Cliente;
-    private Endereco Endereco;
+    public int Numero { get; set; }
+    public string DataEmissao { get; set; }
+    public string FormaPagamento { get; set; }
+    public double ValorTotal { get; set; }
+    public string Situacao { get; set; }
 
-    public Pedido(long Numero, DateTime DataEmissao, string FormaPagamento, double ValorTotal, string Situacao, Cliente Cliente, Endereco Endereco)
+    public Cliente? Cliente { get; set; }
+    public Endereco? EnderecoEntrega { get; set; }
+
+    public ItemDePedido[] Itens { get; set; }
+    private int _qtdItens;
+
+    public Pedido(int numero, string dataEmissao, string formaPagamento,
+                  string situacao, ItemDePedido item)
     {
-        this.Numero = Numero;
-        this.DataEmissao = DataEmissao;
-        this.FormaPagamento = FormaPagamento;
-        this.ValorTotal = ValorTotal;
-        this.Situacao = Situacao;
-        this.Cliente = Cliente;
-        this.Endereco = Endereco;
-        this.Itens = new List<ItemDePedido>();
+        Numero = numero;
+        DataEmissao = dataEmissao;
+        FormaPagamento = formaPagamento;
+        Situacao = situacao;
+
+        Itens = new ItemDePedido[10];
+        _qtdItens = 0;
+        ValorTotal = 0;
+
+        InserirItem(item);
     }
 
-    public void InserirItem(ItemDePedido item)
+    public bool InserirItem(ItemDePedido item)
     {
-        if (item != null)
-        {
-            Itens.Add(item);
-            Console.WriteLine("Item adicionado ao pedido com sucesso!");
-        }
-        else
-        {
-            Console.WriteLine("Erro: Item inválido!");
-        }
+        // array fixo: insere se houver espaço
+        if (_qtdItens >= Itens.Length)
+            return false;
+
+        Itens[_qtdItens] = item;
+        _qtdItens++;
+
+        ValorTotal += item.Preco * item.Qtde;
+        return true;
     }
 
-    public void MostrarDados()
+    public void Mostrar()
     {
-        Console.WriteLine($"Número do Pedido: {Numero}");
-        Console.WriteLine($"Data de Emissão: {DataEmissao}");
-        Console.WriteLine($"Forma de Pagamento: {FormaPagamento}");
-        Console.WriteLine($"Valor Total: {ValorTotal:C}");
-        Console.WriteLine($"Situação: {Situacao}");
-        Console.WriteLine($"Itens: {Itens.Count}");
+        Console.WriteLine("=== Pedido ===");
+        Console.WriteLine($"Numero: {Numero}");
+        Console.WriteLine($"DataEmissao: {DataEmissao}");
+        Console.WriteLine($"FormaPagamento: {FormaPagamento}");
+        Console.WriteLine($"Situacao: {Situacao}");
+        Console.WriteLine($"ValorTotal: {ValorTotal}");
+
+        if (Cliente != null)
+        {
+            Console.WriteLine("Cliente:");
+            Cliente.Mostrar();
+        }
+
+        if (EnderecoEntrega != null)
+        {
+            Console.WriteLine("EnderecoEntrega:");
+            EnderecoEntrega.Mostrar();
+        }
+
+        Console.WriteLine("Itens:");
+        for (int i = 0; i < _qtdItens; i++)
+        {
+            Console.WriteLine($"--- Item {i + 1} ---");
+            Itens[i].Mostrar();
+        }
     }
 }

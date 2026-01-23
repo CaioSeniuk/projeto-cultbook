@@ -1,39 +1,36 @@
+namespace model;
+
 public class Livro
 {
-    private string isbn {get; set;}
-    public string titulo { get => field; set; }
-    private string descricao {get; set;}
-    private string autor {get; set;}
-    private int estoque {get; set;}
-    private double preco {get; set;}
-    private string figura {get; set;}
-    private DateTime dataCadastro {get; set;}
-    private string categoria {get; set;}
+    public string Isbn { get; }
+    public string Titulo { get; set; }
+    public string Descricao { get; set; }
+    public string Autor { get; set; }
+    public int Estoque { get; set; }
+    public double Preco { get; set; }
+    public string Categoria { get; set; }
 
-    public Livro(string isbn, string titulo, string descricao, string autor, int estoque, double preco, string figura, string categoria)
+    public Livro(string isbn, string titulo, string descricao, string autor,
+                         int estoque, double preco, string categoria)
     {
-        this.isbn = isbn;
-        this.titulo = titulo;
-        this.descricao = descricao;
-        this.autor = autor;
-        this.estoque = estoque;
-        this.preco = preco;
-        this.figura = figura;
-        this.dataCadastro = DateTime.Now;
-        this.categoria = categoria;
+        Isbn = isbn;
+        Titulo = titulo;
+        Descricao = descricao;
+        Autor = autor;
+        Estoque = estoque;
+        Preco = preco;
+        Categoria = categoria;
     }
 
-    public void MostrarDados()
+    public void Mostrar()
     {
-        Console.WriteLine($"ISBN: {isbn}");
-        Console.WriteLine($"Título: {titulo}");
-        Console.WriteLine($"Descrição: {descricao}");
-        Console.WriteLine($"Autor: {autor}");
-        Console.WriteLine($"Estoque: {estoque}");
-        Console.WriteLine($"Preço: {preco:C}");
-        Console.WriteLine($"Figura: {figura}");
-        Console.WriteLine($"Data de Cadastro: {dataCadastro}");
-        Console.WriteLine($"Categoria: {categoria}");
+        Console.WriteLine("=== Livro ===");
+        Console.WriteLine($"ISBN: {Isbn}");
+        Console.WriteLine($"Titulo: {Titulo}");
+        Console.WriteLine($"Descricao: {Descricao}");
+        Console.WriteLine($"Autor: {Autor}");
+        Console.WriteLine($"Estoque: {Estoque}");
+        Console.WriteLine($"Preco: {Preco}");
+        Console.WriteLine($"Categoria: {Categoria}");
     }
-    
 }

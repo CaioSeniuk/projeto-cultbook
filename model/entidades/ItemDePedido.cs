@@ -1,23 +1,24 @@
+namespace model;
+
 public class ItemDePedido
 {
-    public int qtde {get; set;}
-    public double preco {get; set;}
-    private Livro livro;
+    public int Qtde { get; set; }
+    public double Preco { get; set; }
+    public Livro Livro { get; set; } 
 
-    public ItemDePedido(int qtde, double preco, Livro livro)
+    public ItemDePedido(Livro livro, int qtde = 1, double preco = 0)
     {
-        this.qtde = qtde;
-        this.preco = preco;
-        this.livro = livro;
+        Livro = livro;
+        Qtde = qtde;
+        Preco = preco;
     }
 
-    public void MostrarDados()
+    public void Mostrar()
     {
-        Console.WriteLine($"Quantidade: {qtde}");
-        Console.WriteLine($"Preço: {preco:C}");
-        if (livro != null)
-        {
-            Console.WriteLine($"Livro: {livro.titulo}");
-        }
+        Console.WriteLine("=== ItemDePedido ===");
+        Console.WriteLine($"Qtde: {Qtde}");
+        Console.WriteLine($"Preco: {Preco}");
+        Console.WriteLine("Livro do item:");
+        Livro.Mostrar();
     }
 }

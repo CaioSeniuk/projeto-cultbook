@@ -1,33 +1,36 @@
+namespace model;
+
 public class Endereco
 {
-    public string rua;
-    public string numero;
-    public string complemento;
-    public string bairro;
-    public string cidade;
-    public string estado;
-    public string cep;
+    public string Rua { get; set; }
+    public int Numero { get; set; }
+    public string Complemento { get; set; }
+    public string Bairro { get; set; }
+    public string Cidade { get; set; }
+    public string Estado { get; set; }
+    public string Cep { get; set; }
 
-    public Endereco(string rua, string numero, string complemento, 
-                        string bairro, string cidade, string estado, string cep)
+    public Endereco(string rua, int numero, string complemento,
+                    string bairro, string cidade, string estado, string cep)
     {
-        this.rua = rua;
-        this.numero = numero;
-        this.complemento = complemento;
-        this.bairro = bairro;
-        this.cidade = cidade;
-        this.estado = estado;
-        this.cep = cep;
+        Rua = rua;
+        Numero = numero;
+        Complemento = complemento;
+        Bairro = bairro;
+        Cidade = cidade;
+        Estado = estado;
+        Cep = cep;
     }
 
-    public void MostrarDados()
+    public void Mostrar()
     {
-        Console.WriteLine($"Rua: {rua}");
-        Console.WriteLine($"Número: {numero}");
-        Console.WriteLine($"Complemento: {complemento}");
-        Console.WriteLine($"Bairro: {bairro}");
-        Console.WriteLine($"Cidade: {cidade}");
-        Console.WriteLine($"Estado: {estado}");
-        Console.WriteLine($"CEP: {cep}");
+        Console.WriteLine("=== Endereco ===");
+        Console.WriteLine($"Rua: {Rua}");
+        Console.WriteLine($"Numero: {Numero}");
+        Console.WriteLine($"Complemento: {Complemento}");
+        Console.WriteLine($"Bairro: {Bairro}");
+        Console.WriteLine($"Cidade: {Cidade}");
+        Console.WriteLine($"Estado: {Estado}");
+        Console.WriteLine($"CEP: {Cep}");
     }
 }
