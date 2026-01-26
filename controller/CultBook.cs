@@ -1,5 +1,5 @@
+namespace controller;
 using model;
-
 public class CultBook
 {
     private bool _logado = false;
@@ -9,11 +9,7 @@ public class CultBook
 
     Livro[] livros = new Livro[]
     {
-        new Livro("978-3-16-148410-0", "O Senhor dos Anéis", "Uma épica aventura na Terra Média.", "J.R.R. Tolkien", 10, 59.90, "Fantasia"),
-        new Livro("978-0-7432-7356-5", "O Código Da Vinci", "Um thriller de mistério envolvendo arte e história.", "Dan Brown", 5, 39.90, "Suspense"),
-        new Livro("978-1-56619-909-4", "1984", "Um romance distópico sobre vigilância e totalitarismo.", "George Orwell", 8, 29.90, "Ficção Científica"),
-        new Livro("978-0-452-28423-4", "Orgulho e Preconceito", "Um clássico romance sobre amor e sociedade.", "Jane Austen", 7, 24.90, "Romance"),
-        new Livro("978-0-14-044913-6", "Crime e Castigo", "Um mergulho profundo na mente de um assassino.", "Fiódor Dostoiévski", 4, 34.90, "Ficção")
+        new AudioLivro("978-3-16-148410-0", "O Poder do Hábito", "Um livro sobre hábitos", "Charles Duhigg", 10, 29.90, "Autoajuda", 300, "Narrador A"),
     };
 
     public static void Main(string[] args)
@@ -120,7 +116,7 @@ public class CultBook
         {
             if (livros[i] != null)
             {
-                livros[i].Mostrar();
+                livros[i].ToString();
             }
         }
     }

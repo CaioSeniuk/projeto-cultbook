@@ -19,6 +19,6 @@ public class ItemDePedido
         Console.WriteLine($"Qtde: {Qtde}");
         Console.WriteLine($"Preco: {Preco}");
         Console.WriteLine("Livro do item:");
-        Livro.Mostrar();
+        Livro.ToString();
     }
 }
